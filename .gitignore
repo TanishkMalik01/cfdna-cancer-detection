@@ -1,0 +1,16 @@
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+
+# Virtual environments & secrets
+.venv/
+venv/
+.env
+*.local
+
+# Jupyter / OS clutter
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db

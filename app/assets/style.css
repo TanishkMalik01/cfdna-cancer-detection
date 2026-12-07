@@ -1,0 +1,469 @@
+/* ==========================================================================
+   cfDNA 5hmC Clinical Diagnostic Workbench - Warm Editorial Light System
+   ========================================================================== */
+
+:root {
+  --bg-paper: #F8F7F4;
+  --bg-rail: #F0EFEA;
+  --bg-sheet: #FFFFFF;
+  --ink: #141413;
+  --ink-muted: #57534E;
+  --ink-subtle: #78716C;
+  --rule: #E2E0D8;
+  --rule-strong: #CFCBC0;
+  --cobalt: #1E40AF;
+  --crimson: #B91C1C;
+  --crimson-wash: #FEF2F2;
+  --forest: #15803D;
+  --forest-wash: #F0FDF4;
+  --ochre: #B45309;
+  --font-display: Georgia, "Iowan Old Style", "Bitstream Vera Serif", "DejaVu Serif", serif;
+  --font-sans: "Google Sans Flex", "Adwaita Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+html, body, .stApp, [class*="css"] {
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background-color: var(--bg-paper);
+  -webkit-font-smoothing: antialiased;
+}
+
+header[data-testid="stHeader"] {
+  background: transparent;
+}
+
+/* Hide noisy Streamlit top-right deploy button while keeping toolbar menu accessible */
+[data-testid="stAppDeployButton"] {
+  display: none;
+}
+
+.block-container {
+  padding-top: 1.05rem;
+  padding-bottom: 2rem;
+  max-width: 1200px;
+}
+
+/* Sidebar Rail */
+[data-testid="stSidebar"] {
+  background-color: var(--bg-rail);
+  border-right: 1px solid var(--rule);
+}
+
+[data-testid="stSidebar"] .block-container {
+  padding-top: 1.25rem;
+}
+
+.rail-brand {
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.rail-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.rail-sub {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  margin-top: 3px;
+}
+
+.rail-label {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-subtle);
+  margin-bottom: 6px;
+}
+
+.rail-patient-meta {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  line-height: 1.45;
+  padding: 8px 10px;
+  margin-top: 4px;
+  background: var(--bg-paper);
+  border-left: 2px solid var(--cobalt);
+}
+
+.rail-credits {
+  font-size: 0.79rem;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+
+.rail-credits strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Editorial Masthead (compact, no enclosing box) */
+.masthead {
+  padding-bottom: 12px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.masthead-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-subtle);
+  margin-bottom: 4px;
+}
+
+.masthead h1.masthead-title,
+.masthead-title {
+  font-family: var(--font-display) !important;
+  font-size: 1.65rem !important;
+  font-weight: 700 !important;
+  color: var(--ink) !important;
+  letter-spacing: -0.025em !important;
+  line-height: 1.15 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.masthead-sub {
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+  max-width: 68ch;
+  line-height: 1.4;
+  margin: 5px 0 0;
+}
+
+/* Underline Navigation Strip */
+.st-key-nav_strip {
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 16px;
+  padding-bottom: 0;
+}
+
+.st-key-nav_strip button {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 5px 2px 9px 2px !important;
+  min-height: 0 !important;
+  font-size: 0.88rem !important;
+  margin-right: 18px !important;
+}
+
+.st-key-nav_strip button p {
+  font-size: 0.88rem !important;
+}
+
+.st-key-nav_strip button[data-testid="stBaseButton-primary"] {
+  color: var(--cobalt) !important;
+  border-bottom: 2px solid var(--cobalt) !important;
+  font-weight: 600 !important;
+}
+
+.st-key-nav_strip button[data-testid="stBaseButton-tertiary"] {
+  color: var(--ink-subtle) !important;
+  border-bottom: 2px solid transparent !important;
+  font-weight: 500 !important;
+}
+
+.st-key-nav_strip button[data-testid="stBaseButton-tertiary"]:hover {
+  color: var(--ink) !important;
+}
+
+/* Patient Diagnosis: Clinical Summary & Score Sheet */
+.case-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink-subtle);
+  margin-bottom: 5px;
+}
+
+.case-finding {
+  font-family: var(--font-display);
+  font-size: 1.38rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.22;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.status-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  position: relative;
+  top: -1px;
+}
+
+.case-notes {
+  font-size: 0.89rem;
+  color: var(--ink-muted);
+  max-width: 62ch;
+  line-height: 1.48;
+  margin-bottom: 14px;
+}
+
+.spec-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+}
+
+.spec-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.spec-label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--ink-subtle);
+}
+
+.spec-val {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-top: 2px;
+}
+
+.score-sheet {
+  border-left: 1px solid var(--rule);
+  padding: 2px 0 4px 22px;
+}
+
+.score-figure {
+  font-family: var(--font-sans);
+  font-size: 2.65rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+  margin: 4px 0 4px;
+}
+
+.score-caption {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-subtle);
+  margin-bottom: 12px;
+}
+
+/* Crisp Pure-CSS Probability Threshold Bar */
+.risk-track-wrap {
+  margin-top: 6px;
+}
+
+.risk-track {
+  position: relative;
+  height: 8px;
+  width: 100%;
+  background: #E7E5E0;
+  border-radius: 4px;
+}
+
+.risk-fill {
+  height: 100%;
+  border-radius: 4px;
+}
+
+.risk-threshold {
+  position: absolute;
+  left: 50%;
+  top: -3px;
+  bottom: -3px;
+  width: 1.5px;
+  background: var(--ink);
+}
+
+.risk-scale {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--ink-subtle);
+  margin-top: 6px;
+}
+
+/* Section & Block Titles */
+.panel-title {
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+
+.panel-sub {
+  font-size: 0.8rem;
+  color: var(--ink-subtle);
+  margin-bottom: 10px;
+}
+
+.section-intro {
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+  max-width: 65ch;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+/* Inline Ensemble Consensus Ledger */
+.ledger-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.86rem;
+}
+
+.ledger-row:first-child {
+  border-top: 1px solid var(--rule);
+}
+
+.ledger-name {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.ledger-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.call-tag {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 3px;
+}
+
+.call-mal {
+  color: var(--crimson);
+  background: var(--crimson-wash);
+  border: 1px solid rgba(185, 28, 28, 0.25);
+}
+
+.call-ben {
+  color: var(--forest);
+  background: var(--forest-wash);
+  border: 1px solid rgba(21, 128, 61, 0.25);
+}
+
+/* Left-Ruled Editorial Callouts (Gene Annotation & Bibliography) */
+.gene-callout {
+  border-left: 2px solid var(--cobalt);
+  padding: 4px 0 4px 14px;
+  margin-top: 10px;
+  margin-bottom: 8px;
+}
+
+.gene-callout-sym {
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--cobalt);
+}
+
+.gene-callout-text {
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+  line-height: 1.5;
+  max-width: 58ch;
+  margin-top: 4px;
+}
+
+/* Cohort Stats Strip */
+.stats-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(120px, 1fr));
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  padding: 14px 0;
+  margin-bottom: 22px;
+}
+
+.stat-cell {
+  padding-right: 16px;
+}
+
+.stat-cell + .stat-cell {
+  padding-left: 20px;
+  border-left: 1px solid var(--rule);
+}
+
+.stat-num {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-lbl {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-subtle);
+  margin-top: 4px;
+}
+
+/* Bibliography */
+.bib-block {
+  border-top: 1px solid var(--rule);
+  padding-top: 16px;
+  margin-top: 18px;
+}
+
+.bib-list {
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  line-height: 1.65;
+  max-width: 78ch;
+  margin-top: 8px;
+}
+
+.bib-list a {
+  color: var(--cobalt);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Clean Thin Rule Divider */
+hr {
+  border-color: var(--rule) !important;
+  margin: 18px 0 !important;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--bg-paper); }
+::-webkit-scrollbar-thumb { background: var(--rule-strong); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--ink-subtle); }
